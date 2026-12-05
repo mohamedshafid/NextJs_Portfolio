@@ -223,9 +223,6 @@ export default function Home() {
       <Navbar />
       <section className="hero container">
         <div className="hero-copy">
-          <div className="availability">
-            <i /> OPEN TO OPPORTUNITIES <span>✦</span> BASED IN INDIA
-          </div>
           <span className="hero-kicker">
             HELLO, I’M MOHAMED HAFID <b>✳</b>
           </span>
@@ -293,20 +290,6 @@ export default function Home() {
               sizes="(max-width: 900px) 80vw, 390px"
               className="portrait-image"
             />
-          </div>
-          <div className="floating-card code-card">
-            <b>&lt;/&gt;</b>
-            <span>
-              Code with purpose<small>DESIGN × ENGINEERING</small>
-            </span>
-          </div>
-          <div className="floating-card idea-card">
-            <i />
-            <span>
-              Available for the next
-              <br />
-              <b>big idea</b>
-            </span>
           </div>
           <span className="hero-star star-a">✳</span>
           <span className="hero-star star-b">✦</span>
