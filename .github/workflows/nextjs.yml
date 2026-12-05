@@ -3,21 +3,36 @@ name: myportfolio
 on:
   push:
     branches:
-      - main  # Deploy when code is pushed to the main branch
+      - main
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Install Dependencies
-        run: npm install
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
 
-      - name: Build Next.js App
-        run: npm run build
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint and build
+        run: |
+          npm run lint
+          npm run build
 
       - name: Deploy to Vercel
-        run: npx vercel --prod --yes --name myportfolio --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN is missing. Add a Vercel access token to this repository's Actions secrets." >&2
+            exit 1
+          fi
+          npx --yes vercel@68.6.0 deploy --prod --yes --project myportfolio

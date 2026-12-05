@@ -19,3 +19,7 @@ Open [http://localhost:3000](http://localhost:3000). For a production check, run
 - Replace [`public/images/my-profile.jpg`](public/images/my-profile.jpg) to update the portrait.
 
 The contact form uses the existing EmailJS service, template, and public key in [`components/ContactForm.jsx`](components/ContactForm.jsx). The email link below it opens the visitor's email app as a fallback. Project links point to GitHub repositories.
+
+## Deployment
+
+Pushing to `main` runs the GitHub Actions workflow in `.github/workflows/nextjs.yml`. The `VERCEL_TOKEN` repository Actions secret must contain a valid Vercel access token with access to the `myportfolio` project. Create or replace the token in Vercel account settings, then update the secret in GitHub repository settings. The workflow passes the token through the environment and deploys to the existing Vercel project.
