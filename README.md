@@ -22,4 +22,4 @@ The contact form uses the existing EmailJS service, template, and public key in 
 
 ## Deployment
 
-Pushing to `main` runs the GitHub Actions workflow in `.github/workflows/nextjs.yml`. The `VERCEL_TOKEN` repository Actions secret must contain a valid Vercel access token with access to the `myportfolio` project. Create or replace the token in Vercel account settings, then update the secret in GitHub repository settings. The workflow passes the token through the environment and deploys to the existing Vercel project.
+Pushing to `main` runs the GitHub Actions workflow in `.github/workflows/nextjs.yml`. The `VERCEL_TOKEN` repository Actions secret must contain a valid Vercel access token with access to the `mohamedhafid` project in the `mohamedshafids-projects` team. Create or replace the token in Vercel account settings, then update the secret in GitHub repository settings. The workflow passes the token through the environment and deploys to that project.

@@ -35,4 +35,4 @@ jobs:
             echo "VERCEL_TOKEN is missing. Add a Vercel access token to this repository's Actions secrets." >&2
             exit 1
           fi
-          npx --yes vercel@68.6.0 deploy --prod --yes --project myportfolio
+          npx --yes vercel@68.6.0 deploy --prod --yes --scope mohamedshafids-projects --project mohamedhafid
