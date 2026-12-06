@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   FaArrowUpRightFromSquare,
   FaGithub,
@@ -6,13 +5,23 @@ import {
 } from "react-icons/fa6";
 import Navbar from "@/components/Navbar";
 import ContactForm from "@/components/ContactForm";
-import portrait from "@/public/images/my-profile.jpg";
+import { SITE_URL } from "./site-config";
 
 export const metadata = {
   title: "Mohamed Hafid — Software Engineer",
   description:
     "Mohamed Hafid builds thoughtful digital products with React, Next.js, and modern full-stack tools.",
   manifest: "/web.manifest",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Mohamed Hafid — Software Engineer",
+    description:
+      "Explore Mohamed Hafid's software engineering projects, experience, and skills.",
+    url: SITE_URL,
+    siteName: "Mohamed Hafid",
+    type: "website",
+  },
+  twitter: { card: "summary" },
 };
 
 const projects = [
@@ -279,17 +288,22 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="portrait-halo" />
-          <div className="portrait-frame">
-            <Image
-              src={portrait}
-              alt="Mohamed Hafid"
-              fill
-              priority
-              sizes="(max-width: 900px) 80vw, 390px"
-              className="portrait-image"
-            />
+        <div className="hero-art" aria-hidden="true">
+          <div className="hero-halo" />
+          <div className="hero-visual-ring" />
+          <div className="hero-visual">
+            <div className="hero-visual-top">
+              <span>✳ PORTFOLIO / 2026</span>
+              <span>01 / 01</span>
+            </div>
+            <div className="hero-monogram">
+              M<span>H</span>
+              <i>.</i>
+            </div>
+            <div className="hero-visual-bottom">
+              <span>SOFTWARE ENGINEER</span>
+              <span>DESIGN × CODE</span>
+            </div>
           </div>
           <span className="hero-star star-a">✳</span>
           <span className="hero-star star-b">✦</span>

@@ -242,7 +242,7 @@ h3 {
   display: grid;
   place-items: center;
 }
-.portrait-halo {
+.hero-halo {
   position: absolute;
   width: 430px;
   height: 430px;
@@ -252,30 +252,91 @@ h3 {
   opacity: 0.7;
   animation: breathe 6s ease-in-out infinite;
 }
-.portrait-frame {
+.hero-visual {
   position: relative;
   width: 340px;
   height: 440px;
   transform: rotate(4deg);
-  border: 1px solid rgba(231, 228, 255, 0.45);
-  border-radius: 170px 170px 24px 24px;
+  border: 1px solid rgba(231, 228, 255, 0.35);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      circle at 75% 25%,
+      rgba(158, 239, 218, 0.2),
+      transparent 40%
+    ),
+    linear-gradient(145deg, rgba(115, 99, 192, 0.45), rgba(21, 28, 55, 0.82));
   overflow: hidden;
   box-shadow:
     0 25px 80px rgba(0, 0, 0, 0.4),
     0 0 50px rgba(164, 148, 255, 0.18);
+  backdrop-filter: blur(24px);
   z-index: 1;
 }
-.portrait-frame:after {
+.hero-visual:after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(22, 14, 58, 0.52), transparent 47%);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
   pointer-events: none;
 }
-.portrait-image {
-  object-fit: cover;
-  object-position: 50% 34%;
-  transform: scale(1.08) rotate(-4deg);
+.hero-visual-ring {
+  position: absolute;
+  width: 470px;
+  height: 470px;
+  border: 1px dashed rgba(179, 173, 246, 0.26);
+  border-radius: 50%;
+  animation: spin 50s linear infinite;
+}
+.hero-visual-top,
+.hero-visual-bottom {
+  position: absolute;
+  z-index: 1;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #c3c6df;
+}
+.hero-visual-top {
+  top: 27px;
+}
+.hero-visual-top span:first-child {
+  color: var(--mint);
+}
+.hero-visual-bottom {
+  bottom: 29px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(224, 225, 255, 0.2);
+}
+.hero-monogram {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 145px/1 Outfit,
+    sans-serif;
+  letter-spacing: -0.12em;
+  color: #e6e0ff;
+  text-shadow: 0 14px 40px rgba(13, 9, 48, 0.45);
+  transform: translateX(-10px);
+}
+.hero-monogram span {
+  color: #a9f1df;
+}
+.hero-monogram i {
+  color: var(--violet);
+  font-style: normal;
 }
 .hero-star {
   position: absolute;
@@ -1001,9 +1062,12 @@ h3 {
     grid-row: 1;
     height: 440px;
   }
-  .portrait-frame {
+  .hero-visual {
     width: 280px;
     height: 370px;
+  }
+  .hero-monogram {
+    font-size: 120px;
   }
   .hero-copy {
     text-align: center;
@@ -1107,11 +1171,30 @@ h3 {
   .hero-art {
     height: 350px;
   }
-  .portrait-frame {
+  .hero-visual {
     width: 225px;
     height: 300px;
   }
-  .portrait-halo {
+  .hero-visual-ring {
+    width: 320px;
+    height: 320px;
+  }
+  .hero-monogram {
+    font-size: 96px;
+  }
+  .hero-visual-top,
+  .hero-visual-bottom {
+    left: 18px;
+    right: 18px;
+    font-size: 7px;
+  }
+  .hero-visual-top {
+    top: 20px;
+  }
+  .hero-visual-bottom {
+    bottom: 20px;
+  }
+  .hero-halo {
     width: 300px;
     height: 300px;
   }
